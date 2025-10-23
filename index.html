@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffffff"/>
+  <title>GSS Connect</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="app-header glass">
+      <h1>GSS Connect</h1>
+      <button id="installBtn" class="ghost small" hidden>Installieren</button>
+    </header>
+
+    <main id="page-content">
+      <!-- Chat -->
+      <section id="chat" class="page active">
+        <div id="chat-window" class="card glass">
+          <!-- messages injected here -->
+        </div>
+        <div class="chat-input">
+          <input id="userInput" type="text" placeholder="Frag die Schul‑KI … (z. B. Potenzgesetze erklären)" />
+          <button id="sendBtn" class="primary">Senden</button>
+        </div>
+        <div class="suggestions">
+          <button class="chip" data-suggest="Erkläre die Mitternachtsformel mit Beispiel.">Mitternachtsformel</button>
+          <button class="chip" data-suggest="Fasse diesen Text in 5 Punkten zusammen: ...">Text zusammenfassen</button>
+          <button class="chip" data-suggest="Erstelle 5 Quizfragen zu Photosynthese mit Lösungen.">Bio‑Quiz</button>
+        </div>
+      </section>
+
+      <!-- Hausaufgaben -->
+      <section id="homework" class="page">
+        <h2>Hausaufgaben</h2>
+        <ul id="todo-list" class="todo-list"></ul>
+        <div class="input-row">
+          <input id="todo-input" placeholder="Neue Aufgabe (z. B. Mathe S. 42 Nr. 3a) …" />
+          <button id="add-todo" class="primary">+</button>
+        </div>
+      </section>
+
+      <!-- Stundenplan -->
+      <section id="schedule" class="page">
+        <h2>Stundenplan</h2>
+        <div class="grid card glass">
+          <div class="grid-row grid-head">
+            <div></div><div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div>
+          </div>
+          <div id="schedule-grid"></div>
+        </div>
+        <div class="hint">Tipp: Tippe in ein Feld, um Fach/Ort einzutragen. Alles wird lokal gespeichert.</div>
+      </section>
+
+      <!-- Lern-Tools -->
+      <section id="learn" class="page">
+        <h2>Lern‑Tools</h2>
+        <textarea id="learn-input" class="card" placeholder="Füge hier deinen Text ein … (z. B. Geschichtsabschnitt)"></textarea>
+        <div class="learn-actions">
+          <button id="summarize-btn" class="secondary">Zusammenfassen</button>
+          <button id="quiz-btn" class="secondary">Quiz erstellen</button>
+        </div>
+        <div id="learn-output" class="card glass"></div>
+      </section>
+
+      <!-- Profil -->
+      <section id="profile" class="page">
+        <h2>Profil & Einstellungen</h2>
+        <div class="card glass form">
+          <label>Dein Name
+            <input id="profile-name" placeholder="z. B. Giuliano" />
+          </label>
+          <label>Klasse
+            <input id="profile-class" placeholder="z. B. 10a" />
+          </label>
+          <label>Dark‑Mode
+            <input id="theme-toggle" type="checkbox" />
+          </label>
+        </div>
+
+        <h3>OpenAI‑Schlüssel (für echte KI)</h3>
+        <div class="card glass form">
+          <label>API‑Key
+            <input id="api-key" type="password" placeholder="sk‑..." />
+          </label>
+          <div class="row">
+            <button id="save-key" class="primary">Key speichern</button>
+            <button id="check-key" class="ghost">Verbindung testen</button>
+            <button id="toggle-key" class="ghost">Anzeigen</button>
+          </div>
+          <p class="tiny">Dein Key wird nur lokal auf diesem Gerät gespeichert (LocalStorage). Für Sicherheit verwende einen separaten, einschränkbaren Schlüssel.</p>
+        </div>
+
+        <p class="footer">developed by Giuliano</p>
+      </section>
+    </main>
+
+    <nav class="tabbar glass">
+      <button class="tab active" data-page="chat" aria-label="Chat">💬<span>Chat</span></button>
+      <button class="tab" data-page="homework" aria-label="Hausaufgaben">📚<span>Aufgaben</span></button>
+      <button class="tab" data-page="schedule" aria-label="Stundenplan">🏫<span>Plan</span></button>
+      <button class="tab" data-page="learn" aria-label="Lernen">🧠<span>Lernen</span></button>
+      <button class="tab" data-page="profile" aria-label="Profil">👤<span>Profil</span></button>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
